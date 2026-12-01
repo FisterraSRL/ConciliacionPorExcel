@@ -25,6 +25,7 @@ type MovementModal = { type: 'confirm' } | { type: 'success'; message: string };
 type AsientoPreview = { tipoDocumento: string; fecha: string; operacion: string; operacionId: string; empresaId: string; estadoOrigen: string; estadoDestino: string; cuentaDestino: string; cuentaDestinoId: string; documentos: Array<{ documentoFisicoId: string; referencia: string; importe: Cell; cuentaOrigen: string; fechaVencimiento: string | null }> };
 type ApiError = { error?: string };
 const expectedColumns = ['Descripcion', 'Fecha', 'Referencia', 'Importe'];
+const instanceName = process.env.NEXT_PUBLIC_INSTANCE_NAME || 'Desarrollo local';
 
 async function readJson<T>(response: Response) {
   return await response.json() as T & ApiError;
@@ -391,6 +392,7 @@ export default function Home() {
           <div className="flex flex-wrap items-center gap-2">
             <a href="/plantilla-importacion.xlsx" download="Plantilla importacion conciliacion.xlsx" className="inline-flex items-center gap-2 rounded-lg border border-[#3985ff] bg-white px-3.5 py-2 text-xs font-semibold text-[#2675df] transition hover:bg-[#eef5ff]" aria-label="Descargar plantilla Excel vacía"><span aria-hidden="true">↓</span> Descargar plantilla Excel</a>
             <div className={`rounded-sm border px-3 py-1.5 text-xs font-medium ${apiStatus === 'ready' ? 'border-[#aee9d0] bg-[#effcf7] text-[#169568]' : apiStatus === 'error' ? 'border-[#f1c6c6] bg-[#fff4f4] text-[#d34a4a]' : apiStatus === 'loading' ? 'border-[#b9dfff] bg-[#f1f8ff] text-[#168df5]' : 'border-[#d8dce1] bg-[#f8f8f9] text-[#687383]'}`}>{apiStatus === 'ready' ? `Finnegans listo · ${apiCount.toLocaleString('es-AR')} cheques` : apiStatus === 'error' ? 'Finnegans no disponible' : apiStatus === 'loading' ? 'Consultando Finnegans…' : 'Pendiente de actualizar'}</div>
+            <span className="rounded-full border border-[#c9dcff] bg-[#eef5ff] px-2.5 py-1 text-xs font-semibold text-[#1d539b]">Instancia: {instanceName}</span>
             <span className="rounded-full border border-[#dcdffc] bg-[#f0effa] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#1529a0]" title="Versión publicada">v{packageJson.version}</span>
           </div>
         </div>
